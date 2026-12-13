@@ -1,33 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.3.1/semantic.min.css">
-  <link href="./css/main.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek Shinde — Machine Learning Researcher</title>
+<meta name="description" content="Abhishek Shinde, machine learning researcher at BharatGen, IIT Bombay. Multilingual speech, translation and LLM post-training. Built Param2-Translate and A2TTS.">
+<meta property="og:title" content="Abhishek Shinde — Machine Learning Researcher">
+<meta property="og:description" content="Multilingual speech, translation and LLM post-training at BharatGen, IIT Bombay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf7; --panel:#ffffff; --ink:#18202b; --body:#4a5260; --mut:#7a818c; --line:#e7e3da;
+    --accent:#1e6b57; --accent-soft:#e6f1ec; --max:980px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#11151b; --panel:#171c24; --ink:#eef1f4; --body:#b9c0ca; --mut:#8a929d; --line:#262d38;
+           --accent:#5fc9a3; --accent-soft:#16302a; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--body);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{color:var(--ink);font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.01em;margin:0}
+
+  nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+  nav .me{font-family:Fraunces,Georgia,serif;font-weight:650;color:var(--ink);margin-right:auto}
+  nav a.l{color:var(--body);font-size:15px}
+  @media(max-width:640px){nav a.l{display:none}}
+
+  header{padding:88px 0 56px}
+  .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  header h1{font-size:clamp(44px,7vw,72px);line-height:1.04;margin:14px 0 18px}
+  header p.lead{font-size:20px;max-width:720px;margin:0 0 28px}
+  .links{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px;font-weight:500}
+  .btn:hover{border-color:var(--accent);text-decoration:none}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 24px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.1;color:var(--ink);font-weight:650}
+  .stat span{font-size:14px;color:var(--mut)}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  section h2{font-size:30px;margin-bottom:26px}
+
+  .job{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin-bottom:8px}
+  .job h3{font-size:21px}
+  .job .when{color:var(--mut);font-size:15px;white-space:nowrap}
+  .job .org{grid-column:1/-1;color:var(--mut);font-size:15px}
+  .work{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:22px 0 40px}
+  @media(max-width:760px){.work{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h4{margin:0 0 6px;color:var(--ink);font-size:16px;font-weight:600}
+  .card p{margin:0;font-size:15.5px}
+  .card.wide{grid-column:1/-1}
+  .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+
+  .skills{display:grid;grid-template-columns:220px 1fr;gap:12px 24px}
+  @media(max-width:640px){.skills{grid-template-columns:1fr;gap:4px}}
+  .skills dt{color:var(--ink);font-weight:600}
+  .skills dd{margin:0 0 10px}
+
+  .edu{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin-bottom:22px}
+  .edu h3{font-size:20px}
+  .edu .when{color:var(--mut);font-size:15px}
+  .edu p{grid-column:1/-1;margin:0;font-size:15.5px}
+
+  ul.plain{margin:0;padding-left:20px} ul.plain li{margin-bottom:8px}
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mut);font-size:14px}
+</style>
 </head>
-<body style="overflow: hidden; background-color: rgba(0,0,0,0); margin: 0" >
-  <div id="App"></div>
+<body>
+
+<nav><div class="wrap">
+  <span class="me">Abhishek Shinde</span>
+  <a class="l" href="#work">Work</a><a class="l" href="#projects">Projects</a><a class="l" href="#skills">Skills</a><a class="l" href="#education">Education</a>
+  <a class="l" href="mailto:shinde.abhishek222001@gmail.com">Contact</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="kicker">Machine Learning Researcher · BharatGen, IIT Bombay</div>
+  <h1>Abhishek Shinde</h1>
+  <p class="lead">I build multilingual speech and language models for Indian languages: translation, text-to-speech, and LLM post-training at the scale of a 400-GPU cluster.</p>
+  <div class="links">
+    <a class="btn primary" href="mailto:shinde.abhishek222001@gmail.com">Email me</a>
+    <a class="btn" href="https://linkedin.com/in/abhishek-shinde-942a67195" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>22</b><span>Indian languages in one translation model</span></div>
+    <div class="stat"><b>+4.5</b><span>chrF++ over Google’s Gemma-4 31B</span></div>
+    <div class="stat"><b>6.00%</b><span>character error rate, Marathi TTS</span></div>
+    <div class="stat"><b>400</b><span>H100 GPUs, 50-node training</span></div>
+  </div>
+</div>
+
+<section id="work"><div class="wrap">
+  <h2>Experience</h2>
+
+  <div class="job">
+    <h3>Generative AI Engineer, BharatGen</h3><span class="when">Jun 2024 – Present</span>
+    <span class="org">India’s national multilingual foundation-model initiative · IIT Bombay (thesis researcher, full-time since Jun 2025)</span>
+  </div>
+  <div class="work">
+    <div class="card wide">
+      <span class="tag">Machine translation</span>
+      <h4>Param2-Translate</h4>
+      <p>Built one model for every direction between English and 22 Indian languages from BharatGen’s 17B mixture-of-experts LLM. Tied for the top score among 10 all-in-one translators tested and 4.5 chrF++ above Google’s Gemma-4 31B, at 1/12 its compute per token. Fine-tuned on 41M examples, a second pass on 8.6M human translations, then reinforcement learning with an LLM judge.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Speech · M.Tech thesis</span>
+      <h4>A2TTS, text-to-speech</h4>
+      <p>Extended the GradTTS diffusion model to multiple Indian languages with multi-node training. An ASR model transcribed its speech at 6.00% character error rate (Marathi) and 15.73% word error rate (Hindi) on IndicSuperb.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Low-resource data</span>
+      <h4>Back-translation filtering</h4>
+      <p>Kept 53% of machine-generated Santali training pairs (63% for Manipuri) by translating each pair back and checking it matches, where a standard similarity filter kept 2 of 48K.</p>
+    </div>
+    <div class="card">
+      <span class="tag">With IBM</span>
+      <h4>Voice finance assistant</h4>
+      <p>Built the Hindi/English answering model (ASR → translation → LLM → TTS), demoed live at IBM Think to customers such as Airtel and SBI. Fine-tuned our 2.9B LLM on finance data, grounded in hybrid RAG and live Google Search.</p>
+    </div>
+    <div class="card">
+      <span class="tag">LLM post-training</span>
+      <h4>SFT, DPO and GRPO at 2.9B–17B</h4>
+      <p>Led fine-tuning of 2.9B, 5B and 17B LLMs, gaining up to 10% on HellaSwag, MMLU-Pro and ARC with 2M bilingual preference pairs (DPO). Cut 33.7M raw samples to a balanced 10M across 23 languages. Contributed to multi-node GRPO training of the 17B model with per-task reward routing.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Infrastructure</span>
+      <h4>Stable training on 400 H100s</h4>
+      <p>Doubled the longest stable distributed run from about 2 to 4 days and cut work lost per crash from 12–16 hours to 4, by checkpointing more often and fixing recurring NaN-gradient, full-disk and stale-cache failures.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Architecture</span>
+      <h4>Multi-Head Latent Attention</h4>
+      <p>Implemented DeepSeek-style MLA (a smaller key-value cache) for LLaMA and Qwen3 in NeMo 2.0, with 8B and 30B mixture-of-experts configurations.</p>
+    </div>
+  </div>
+
+  <div class="job">
+    <h3>Machine Learning Intern, System Level Solutions</h3><span class="when">Apr 2023 – Aug 2023</span>
+  </div>
+  <p style="margin:6px 0 0">Shipped a 3-day solar forecast to production (beat 1- and 7-day windows) using Random Forest, SVM and LSTM.</p>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="work" style="margin-bottom:0">
+    <div class="card">
+      <span class="tag">CS772 · Prof. Pushpak Bhattacharyya</span>
+      <h4>Film Dubbing, speech-to-speech translation</h4>
+      <p>Translated speech while keeping the speaker’s voice, and matched the scene’s room acoustics with a Visual Acoustic Matching model.</p>
+    </div>
+    <div class="card">
+      <span class="tag">CS626 NLP · Prof. Pushpak Bhattacharyya</span>
+      <h4>CaptionCraft, image captioning</h4>
+      <p>Built an image-captioning model with a Vision Transformer encoder and custom architecture changes, trained and evaluated on COCO.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>LLM post-training</dt><dd>Supervised fine-tuning (SFT), DPO, reinforcement learning (GRPO), reward design, data curation</dd>
+    <dt>Speech</dt><dd>Text-to-speech (GradTTS, diffusion), ASR integration and evaluation, speech-to-speech pipelines</dd>
+    <dt>Large-scale training</dt><dd>50-node (400-GPU) H100 cluster, FSDP, tensor / pipeline / expert parallelism, BF16 / FP8, SLURM</dd>
+    <dt>LLM applications</dt><dd>Retrieval-augmented generation (RAG), vLLM serving, LLM evaluation and benchmarking</dd>
+    <dt>Tools</dt><dd>Python, PyTorch, Hugging Face (Transformers, TRL), NeMo 2.0, Weights &amp; Biases, Bash</dd>
+  </dl>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <h3>IIT Bombay — M.Tech, Computer Science &amp; Engineering</h3><span class="when">2023 – 2025</span>
+    <p>Thesis advisor: Prof. Ganesh Ramakrishnan · CGPA 9.01 / 10 · Coursework: Automatic Speech Recognition, Natural Language Processing, Foundations of Machine Learning</p>
+  </div>
+  <div class="edu">
+    <h3>GCET, Gujarat Technological University — B.E., Computer Engineering</h3><span class="when">2019 – 2023</span>
+    <p>CGPA 8.51 / 10</p>
+  </div>
+
+  <h2 style="margin-top:40px">Achievements</h2>
+  <ul class="plain">
+    <li><b>GATE CS 2023:</b> All India Rank 55 of 75,000+ candidates.</li>
+    <li>1st place, Codevie contest (150+ participants); 3rd place, Tech Eureka (150+ projects).</li>
+    <li>Teaching Assistant, CS626 Natural Language Processing (300+ students), IIT Bombay.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  © Abhishek Shinde · <a href="mailto:shinde.abhishek222001@gmail.com">shinde.abhishek222001@gmail.com</a> · <a href="https://linkedin.com/in/abhishek-shinde-942a67195" target="_blank" rel="noopener">LinkedIn</a>
+</div></footer>
+
 </body>
-
-<script type="text/jsx">
-import React from 'react';
-import ReactDOM from 'react-dom';
-import {AppContainer} from 'react-hot-loader';
-import MuiThemeProvider from 'material-ui/styles/MuiThemeProvider';
-
-const render = () => {
-  const App = require('./app').default;
-  ReactDOM.render(<AppContainer>
-      <MuiThemeProvider>
-          <App />
-      </MuiThemeProvider>
-  </AppContainer>, document.getElementById('App'));
-};
-
-render();
-if (module.hot) {
-  module.hot.accept(render);
-}
-</script>
 </html>
