@@ -14,14 +14,14 @@
 <style>
   :root{
     --paper:#F6F1E8; --paper-2:#EFE8DC; --ink:#211B17; --ink-2:#5C534C; --ink-3:#716860; --rule:#DDD4C6;
-    --rubric:#A12E1A; --field:#7A2213; --on-field:#FBF2E9; --on-field-2:#EBCFC3;
+    --rubric:#A12E1A; --field:#7A2213; --on-field:#FBF2E9; --on-field-2:#EBCFC3; --on-rubric:#FBF2E9;
     --display:"Fraunces",Georgia,serif;
     --text:"Figtree",ui-sans-serif,system-ui,sans-serif;
     --scripts:"Fraunces","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Gujarati","Noto Sans Gurmukhi","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Oriya","Noto Sans Tamil","Noto Sans Telugu","Noto Naskh Arabic","Noto Sans Ol Chiki","Noto Sans Meetei Mayek",sans-serif;
   }
   @media (prefers-color-scheme:dark){
     :root{ --paper:#181411; --paper-2:#211C18; --ink:#F0E8DD; --ink-2:#B4A99D; --ink-3:#877D72; --rule:#322B25;
-           --rubric:#E9775F; --field:#5E1A0E; --on-field:#FBF2E9; --on-field-2:#E6C6B9; }
+           --rubric:#E9775F; --field:#5E1A0E; --on-field:#FBF2E9; --on-field-2:#E6C6B9; --on-rubric:#181411; }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -50,16 +50,29 @@
   .hero h1{font-size:clamp(48px,8vw,88px);line-height:1.02;letter-spacing:-.03em;font-weight:300;margin:16px 0 24px}
   .hero .lead{font-size:21px;line-height:1.5;color:var(--ink-2);max-width:620px}
   .acts{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:32px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;background:var(--rubric);color:var(--on-field);font:500 16px/1 var(--text);text-decoration:none}
-  .btn:hover{background:var(--field)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;background:var(--rubric);color:var(--on-rubric);font:500 16px/1 var(--text);text-decoration:none}
+  .btn:hover{filter:brightness(.92)}
   .tlink{display:inline-flex;align-items:center;gap:6px;font:500 16px/1 var(--text);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:4px}
   .tlink:hover{border-color:var(--ink)}
 
   /* the 22 scripts: the signature */
   .scripts{margin:64px 0 0;padding:24px 0 0;border-top:1px solid var(--rule)}
-  .scripts p{font-size:15px;color:var(--ink-2);margin-bottom:16px}
-  .scripts ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font:300 26px/1.5 var(--scripts);color:var(--ink-3)}
-  .scripts li:nth-child(7){color:var(--rubric)}
+  .scripts > p{font-size:15px;color:var(--ink-2);margin-bottom:16px}
+  .scripts ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 8px}
+  .scripts button{font:300 26px/1.4 var(--scripts);color:var(--ink-3);background:none;border:0;border-radius:10px;padding:4px 8px;cursor:pointer}
+  .scripts button:hover{color:var(--ink);background:var(--paper-2)}
+  .scripts button[aria-pressed="true"]{color:var(--on-rubric);background:var(--rubric)}
+  .stage{margin-top:24px;padding-top:32px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:16px 32px;align-items:end}
+  .stage .out{grid-column:1/-1;font:300 clamp(28px,4vw,44px)/1.35 var(--scripts);color:var(--ink);min-height:2.7em;transition:opacity .25s}
+  .stage .out.fade{opacity:0}
+  .stage .src{font-size:16px;color:var(--ink-2);max-width:68ch}
+  .stage .src b{font-weight:500;color:var(--ink);margin-right:8px}
+  .ctl{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font:500 14px/1 var(--text);color:var(--ink);background:var(--paper-2);border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+  .chip:hover{background:var(--rule)}
+  .stage .note{grid-column:1/-1;font-size:14px;color:var(--ink-3)}
+  @media(max-width:640px){.stage{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.stage .out{transition:none}}
 
   /* flagship field */
   .flag{background:var(--field);color:var(--on-field);border-radius:20px;padding:64px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px 64px}
@@ -142,10 +155,19 @@
   </div>
 
   <div class="scripts">
-    <p>Param2-Translate reads and writes every one of these, to and from English:</p>
+    <p>Param2-Translate translates between English and every one of these. Pick one to read its output:</p>
     <ul aria-label="The 22 Indian languages Param2-Translate covers">
 __SCRIPTS_LIST__
     </ul>
+    <div class="stage">
+      <p class="out" id="out" aria-live="polite"></p>
+      <p class="src"><b id="lname"></b><span id="en"></span></p>
+      <div class="ctl">
+        <button class="chip" type="button" id="next">Next sentence</button>
+        <button class="chip" type="button" id="pause">Pause</button>
+      </div>
+      <p class="note">Unedited Param2-Translate output, from a public NPTEL lecture on the history of AI (IIT Delhi).</p>
+    </div>
   </div>
 </div></header>
 
@@ -187,13 +209,14 @@ __SCRIPTS_LIST__
       <div class="item">
         <h4>Voice finance assistant</h4>
         <p class="ctx">With IBM</p>
-        <p>Built the Hindi/English answering model of a voice assistant (ASR → translation → LLM → TTS), demoed live at IBM Think to customers such as Airtel and SBI, by fine-tuning our 2.9B LLM on finance data and grounding answers in retrieved documents (hybrid RAG) and live Google Search.</p>
+        <p>Built the Hindi/English answering model of a voice assistant (ASR → translation → LLM → TTS), demoed live at IBM Think to customers such as Airtel and SBI, by fine-tuning our 2.9B LLM on finance data and grounding answers in retrieved documents (hybrid RAG) and live Google Search. Deployed as a finance bot on WhatsApp.</p>
       </div>
     </div>
   </div>
 
   <div class="pillar">
-    <h3>Low-resource data</h3>
+    <h3>Data at scale</h3>
+    <div>
     <div class="item">
       <h4>Back-translation filtering</h4>
       <p>Kept <b>53%</b> of machine-generated Santali training pairs (63% for Manipuri), where a standard similarity filter kept 2 of 48K, by translating each pair back and checking that it matches the original.</p>
@@ -202,6 +225,11 @@ __SCRIPTS_LIST__
         <div class="low"><span>Similarity filter</span><i style="width:2px"></i><em>2 of 48K</em></div>
       </div>
     </div>
+    <div class="item">
+      <h4>Reasoning data for pretraining</h4>
+      <p>Built a reasoning data generation pipeline for Indic PT2 pretraining with GPT-OSS 120B across 10 H200 GPUs and a custom request router. Designed 9 reasoning prompt templates (Structured, Socratic, Formal Deductive, Diagnostic and more), targeting <b>500B tokens</b> from a 296M-sample EAI STEM corpus, with a quality classifier scoring instruction clarity, coherence and educational value.</p>
+    </div>
+    </div>
   </div>
 
   <div class="pillar">
@@ -209,7 +237,7 @@ __SCRIPTS_LIST__
     <div>
       <div class="item">
         <h4>SFT and DPO at 2.9B, 5B and 17B</h4>
-        <p>Led fine-tuning of 2.9B, 5B and 17B LLMs, gaining <b>up to 10%</b> on HellaSwag, MMLU-Pro and ARC with 2M bilingual preference pairs (DPO). Cut 33.7M raw samples to a balanced 10M across 23 languages, chosen from 30+ runs.</p>
+        <p>Led fine-tuning of 2.9B, 5B and 17B LLMs, gaining <b>up to 10%</b> on HellaSwag, MMLU-Pro and ARC with 2M bilingual preference pairs (DPO). Cut 33.7M raw samples to a balanced 10M across 23 languages with a “Cap and Balance” strategy, chosen from 30+ runs, and diagnosed a critical BF16 EOS failure mode.</p>
       </div>
       <div class="item">
         <h4>Reinforcement learning</h4>
@@ -227,7 +255,7 @@ __SCRIPTS_LIST__
       </div>
       <div class="item">
         <h4>Multi-Head Latent Attention</h4>
-        <p>Implemented DeepSeek-style Multi-Head Latent Attention (a smaller key-value cache) for LLaMA and Qwen3 in NeMo 2.0, with 8B and 30B mixture-of-experts configurations.</p>
+        <p>Implemented DeepSeek-style Multi-Head Latent Attention (a smaller key-value cache) for LLaMA and Qwen3 in NeMo 2.0: new 8B dense and 30B mixture-of-experts configs (128 experts, top-8 routing), LoRA-style KV projections, Hugging Face import and export, and BF16/FP8 pretraining across every parallelism axis (TP, PP, EP, CP, SP).</p>
       </div>
     </div>
   </div>
@@ -240,21 +268,29 @@ __SCRIPTS_LIST__
     </div>
     <div class="row">
       <h3>Machine Learning Intern, System Level Solutions</h3><span class="when">Apr 2023 – Aug 2023</span>
-      <p>Shipped a 3-day solar forecast to production (beat 1- and 7-day windows) using Random Forest, SVM and LSTM.</p>
+      <p>Shipped a 3-day solar forecast to production (beat 1- and 7-day windows) using Random Forest, SVM and LSTM, on site data merged with NASA weather data.</p>
     </div>
   </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <div class="shead"><p class="over">Projects</p><h2>Course projects</h2></div>
+  <div class="shead"><p class="over">Projects</p><h2>Projects</h2></div>
   <div class="rows">
     <div class="row">
-      <h3>Film Dubbing, speech-to-speech translation</h3><span class="when">CS772</span>
-      <p>Translated speech while keeping the speaker’s voice, and matched the scene’s room acoustics with a Visual Acoustic Matching model. With Prof. Pushpak Bhattacharyya.</p>
+      <h3>Film Dubbing, speech-to-speech translation</h3><span class="when">Mar – May 2024</span>
+      <p>Translated speech while keeping the speaker’s voice, and matched the scene’s room acoustics with a Visual Acoustic Matching model. CS772, with Prof. Pushpak Bhattacharyya.</p>
     </div>
     <div class="row">
-      <h3>CaptionCraft, image captioning</h3><span class="when">CS626 NLP</span>
-      <p>Built an image-captioning model with a Vision Transformer encoder and custom architecture changes, trained and evaluated on the COCO dataset. With Prof. Pushpak Bhattacharyya.</p>
+      <h3>CaptionCraft, image captioning</h3><span class="when">Sep – Nov 2023</span>
+      <p>Built an image-captioning model with a Vision Transformer encoder and custom architecture changes, trained and evaluated on the COCO dataset. CS626, with Prof. Pushpak Bhattacharyya.</p>
+    </div>
+    <div class="row">
+      <h3>GourmetVision, food recognition</h3><span class="when">Aug – Nov 2023</span>
+      <p>Compared CNN, EfficientNet, RNN, LSTM and Transformer models on Food101 (101,000 images); EfficientNet did best, with precision 0.911 and recall 0.859. CS725, with Prof. Sunita Sarawagi.</p>
+    </div>
+    <div class="row">
+      <h3>Vercel Clone, a GitHub deployer</h3><span class="when">Jan – Mar 2023</span>
+      <p>Builds a GitHub repo into HTML, CSS and JavaScript and serves it from AWS S3, with Redis queues orchestrating uploads, builds and concurrent requests.</p>
     </div>
   </div>
 </div></section>
@@ -262,10 +298,13 @@ __SCRIPTS_LIST__
 <section id="community"><div class="wrap">
   <div class="shead"><p class="over">Giving back</p><h2>Teaching and recognition</h2></div>
   <div class="rows">
-    <div class="row"><h3>Teaching Assistant, CS626 Natural Language Processing</h3><span class="when">300+ students</span><p>IIT Bombay.</p></div>
-    <div class="row"><h3>GATE CS 2023: All India Rank 55</h3><span class="when">of 75,000+</span></div>
-    <div class="row"><h3>1st place, Codevie contest</h3><span class="when">150+ participants</span></div>
-    <div class="row"><h3>3rd place, Tech Eureka</h3><span class="when">150+ projects</span></div>
+    <div class="row"><h3>Teaching Assistant, CS626 Natural Language Processing</h3><span class="when">Jan – May 2024</span><p>Helped a class of 300+ students with problem-solving, quizzes and one-on-one support. With Prof. Pushpak Bhattacharyya, IIT Bombay.</p></div>
+    <div class="row"><h3>Teaching Assistant, CS101 Computer Programming and Utilization</h3><span class="when">Jan – May 2024</span><p>Supervised lab sessions and ran tutorials. With Prof. Shivaram K.</p></div>
+    <div class="row"><h3>Teaching Assistant, CS101 Computer Programming and Utilization</h3><span class="when">Jul – Nov 2023</span><p>Supervised lab sessions and evaluated lab exams through viva for 20 students. With Prof. Suyash P Awate.</p></div>
+    <div class="row"><h3>Placement team, INC, IIT Bombay</h3><span class="when">Jan – May 2024</span><p>Ran the logistics of student interviews and supported company representatives during campus visits.</p></div>
+    <div class="row"><h3>GATE CS: All India Rank 55 of 75,000+</h3><span class="when">2023</span></div>
+    <div class="row"><h3>1st place of 150+, Codevie contest</h3><span class="when">2022</span></div>
+    <div class="row"><h3>3rd place of 150+ projects, Tech Eureka state-level competition</h3><span class="when">2019</span></div>
   </div>
 </div></section>
 
@@ -275,6 +314,7 @@ __SCRIPTS_LIST__
     <div class="row">
       <h3>IIT Bombay, M.Tech in Computer Science &amp; Engineering</h3><span class="when">2023 – 2025</span>
       <div class="facts"><span>Thesis advisor: Prof. Ganesh Ramakrishnan</span><span>CGPA 9.01 / 10</span></div>
+      <p>M.Tech project: Enhancing Large Language Models and Speech Synthesis for Indian Languages (Jun 2024 – May 2025), covering DPO, knowledge distillation and SFT on LLaMA 3B and BharatGen 2.9B, and A2TTS.</p>
       <p>Coursework: Automatic Speech Recognition, Natural Language Processing, Foundations of Machine Learning.</p>
     </div>
     <div class="row">
@@ -298,11 +338,46 @@ __SCRIPTS_LIST__
     <h2>Working on Indian-language AI? I’d like to hear about it.</h2>
     <div class="acts">
       <a class="btn" href="mailto:shinde.abhishek222001@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>shinde.abhishek222001@gmail.com</a>
+      <button class="chip" type="button" id="copy">Copy email</button>
       <a class="tlink" href="https://linkedin.com/in/abhishek-shinde-942a67195" target="_blank" rel="noopener">LinkedIn<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
     </div>
   </div>
   <footer><span>© Abhishek Shinde</span><span>BharatGen, IIT Bombay</span></footer>
 </div>
 </main>
+<script>
+const S = __SAMPLES__;
+const $ = id => document.getElementById(id);
+const btns = [...document.querySelectorAll(".scripts button")];
+const RTL = new Set(["urd_Arab", "kas_Arab"]);
+let li = btns.findIndex(b => b.dataset.code === "hin_Deva"), si = 0, timer = null, swapT = null;
+function show(fade) {
+  const b = btns[li], code = b.dataset.code, out = $("out");
+  btns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  const put = () => {
+    out.textContent = S.sents[si].t[code];
+    out.dir = RTL.has(code) ? "rtl" : "ltr";
+    out.lang = b.lang;
+    $("lname").textContent = b.title;
+    $("en").textContent = "“" + S.sents[si].en + "”";
+    out.classList.remove("fade");
+  };
+  clearTimeout(swapT);
+  if (fade) { out.classList.add("fade"); swapT = setTimeout(put, 250); } else put();
+}
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function play() { $("pause").textContent = "Pause"; timer = setInterval(() => { li = (li + 1) % btns.length; show(true); }, 3200); }
+function stop() { clearInterval(timer); timer = null; $("pause").textContent = "Play"; }
+btns.forEach((b, i) => b.addEventListener("click", () => { stop(); li = i; show(true); }));
+$("next").addEventListener("click", () => { si = (si + 1) % S.sents.length; show(true); });
+$("pause").addEventListener("click", () => timer ? stop() : play());
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText("shinde.abhishek222001@gmail.com"); $("copy").textContent = "Copied"; }
+  catch { $("copy").textContent = "Copy failed: select the address"; }
+  setTimeout(() => $("copy").textContent = "Copy email", 2000);
+});
+show(false);
+if (still) stop(); else play();
+</script>
 </body>
 </html>
